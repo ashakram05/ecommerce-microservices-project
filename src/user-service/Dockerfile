@@ -1,3 +1,15 @@
-FROM python:3.10
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --omit=dev
+
 COPY . .
-CMD ["python", "app.py"]
+
+ENV NODE_ENV=production
+ENV PORT=8001
+
+EXPOSE 8001
+
+CMD ["node", "app.js"]

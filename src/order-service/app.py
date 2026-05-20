@@ -1,1 +1,8 @@
-print('order-service running')
+import os
+
+import uvicorn
+
+
+if __name__ == "__main__":
+    port = int(os.getenv("PORT", "8003"))
+    uvicorn.run("app.main:app", host="0.0.0.0", port=port, reload=False)
